@@ -1,5 +1,6 @@
 using Frontend.Web.Models;
 using Frontend.Web.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Frontend.Web.Pages.Products;
@@ -13,6 +14,9 @@ public class IndexModel : PageModel
         _products = products;
     }
 
+    [BindProperty(SupportsGet = true)]
+    public string? Query { get; set; }
+
     public List<Product> Items { get; private set; } = new();
     public string? ErrorMessage { get; private set; }
 
@@ -20,7 +24,10 @@ public class IndexModel : PageModel
     {
         try
         {
-            Items = await _products.GetAllAsync();
+            Query = Query?.Trim();
+            Items = string.IsNullOrWhiteSpace(Query)
+                ? await _products.GetAllAsync()
+                : await _products.SearchAsync(Query);
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
         {

@@ -1,0 +1,18 @@
+@page
+@model Frontend.Web.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Create product";
+}
+
+<h1>Create product</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <partial name="_ProductFields" for="Input" />
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="./Index" class="ms-2">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

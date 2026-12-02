@@ -6,6 +6,18 @@
 
 <h1>Products</h1>
 
+<p><a asp-page="./Create">Create product</a></p>
+
+<form method="get" asp-page="./Index" class="mb-3">
+    <label asp-for="Query" class="form-label">Search by product name</label>
+    <div class="d-flex flex-wrap gap-2">
+        <input asp-for="Query" type="search" class="form-control w-auto"
+               placeholder="Product name" />
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-page="./Index" class="align-self-center">Clear</a>
+    </div>
+</form>
+
 @if (Model.ErrorMessage is not null)
 {
     <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
@@ -25,6 +37,7 @@ else
                     <th scope="col">Unit price</th>
                     <th scope="col">Stock</th>
                     <th scope="col">Discontinued</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,6 +49,14 @@ else
                         <td>@product.UnitPrice.ToString("N2")</td>
                         <td>@product.UnitsInStock</td>
                         <td>@(product.Discontinued ? "Yes" : "No")</td>
+                        <td>
+                            <a asp-page="./Details" asp-route-id="@product.ProductID"
+                               aria-label="View details for @product.ProductName">Details</a>
+                            <a asp-page="./Edit" asp-route-id="@product.ProductID" class="ms-2"
+                               aria-label="Edit @product.ProductName">Edit</a>
+                            <a asp-page="./Delete" asp-route-id="@product.ProductID" class="ms-2 text-danger"
+                               aria-label="Delete @product.ProductName">Delete</a>
+                        </td>
                     </tr>
                 }
             </tbody>
